@@ -25,7 +25,7 @@
     flex-direction: column;
 }
 .connexion { display: flex; flex-direction: column; }
-.enregistrement { display: none; flex-direction: column; }
+.inscription { display: none; flex-direction: column; }
 
 .choice {
     display: flex;
@@ -47,7 +47,7 @@
     border-bottom: 3px solid white;
 }
 
-.connexion, .enregistrement{
+.form-connexion, .form-inscription{
     width: 100%;
 }
 .champ label, .champ input {
@@ -66,4 +66,6 @@ button[type="submit"]{
     border-radius: 5px;
 }
 #tab-inscription:checked ~ .connexion { display: none; }
-#tab-inscription:checked ~ .enregistrement { display: flex; }
+#tab-inscription:checked ~ .inscription { display: flex; }
+#tab-connexion:checked ~ .connexion { display: flex; }
+#tab-connexion:checked ~ .inscription { display: none; }
