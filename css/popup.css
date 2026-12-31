@@ -1,0 +1,69 @@
+.popup{
+    display: flex;
+    background: var(--blue-5);
+    border: solid 1px var(--blue-12);
+    border-radius:5px;
+    width: min(100% - 2rem, 500px);   /* presque tout l'écran sur mobile, 500px max */
+    margin: 2rem auto;                /* centre la popup */
+    padding: clamp(1.25rem, 6vw, 4rem);
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+    
+}
+.popup .title{
+    border: none;
+    text-align: center;
+}
+.toggle-input {
+    position: absolute;
+    opacity: 0;
+}
+.champ{
+    display: flex;
+    flex-direction: column;
+}
+.connexion { display: flex; flex-direction: column; }
+.enregistrement { display: none; flex-direction: column; }
+
+.choice {
+    display: flex;
+    width: 100%;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--blue-10);
+}
+
+.choice label {
+    flex: 1;
+    padding: 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    opacity: 0.6;
+}
+#tab-connexion:checked ~ .choice label[for="tab-connexion"],
+#tab-inscription:checked ~ .choice label[for="tab-inscription"] {
+    opacity: 1;
+    border-bottom: 3px solid white;
+}
+
+.connexion, .enregistrement{
+    width: 100%;
+}
+.champ label, .champ input {
+    font-size: 20px;
+}
+.champ input {
+    color:var(--blue-1);
+}
+.champ {
+    margin-bottom: 15px;
+}
+button[type="submit"]{
+    padding:10px 15px;
+    background: var(--blue-7);
+    border: 1px solid var(--blue-11);
+    border-radius: 5px;
+}
+#tab-inscription:checked ~ .connexion { display: none; }
+#tab-inscription:checked ~ .enregistrement { display: flex; }

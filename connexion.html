@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indente</title>
+    <link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+    <header>
+        <img id="logo" src="src/indente-logo-transparent.svg">
+
+        <div>
+            <a href="index.html">Retour à l'accueil</a>
+        </div>
+    </header>
+    <section>
+        <div class="popup">
+            <input type="radio" name="onglet" id="tab-connexion" class="toggle-input" checked>
+            <input type="radio" name="onglet" id="tab-inscription" class="toggle-input">
+    
+            <div class="choice">
+                <label for="tab-connexion">Se connecter</label>
+                <label for="tab-inscription">S'inscrire</label>
+            </div>
+            <form class="connexion" method="post">
+                <p class="title">Bon retour !</p>
+                <div class="champ">
+                    <label for="identifiant">Identifiant</label>
+                    <input id="identifiant" name="identifiant" type="text" minlength="3" required
+                           aria-describedby="id-aide">
+                    <small id="id-aide">3 caractères minimum.</small>
+                </div>
+                <div class="champ">
+                    <label for="mdp">Mot de passe</label>
+                    <input id="mdp" name="mdp" type="password" minlength="8" required
+                           aria-describedby="mdp-aide">
+                    <small id="mdp-aide">8 caractères minimum.</small>
+                </div>
+                <button type="submit">Se connecter</button>
+            </form>
+            <form class="enregistrement" method="post">
+                <p class="title">Bienvenue !</p>
+                <div class="champ">
+                    <label for="new-identifiant">Identifiant</label>
+                    <input id="new-identifiant" name="identifiant" type="text" minlength="3" required
+                           aria-describedby="new-id-aide">
+                    <small id="new-id-aide">3 caractères minimum.</small>
+                </div>
+                <div class="champ">
+                    <label for="new-mdp">Nouveau mot de passe</label>
+                    <input id="new-mdp" name="mdp" type="password" minlength="8" required
+                           aria-describedby="new-mdp-aide">
+                    <small id="new-mdp-aide">8 caractères minimum.</small>
+                </div>
+                <div class="champ">
+                    <label for="mdp-2">Confirmez le mot de passe</label>
+                    <input id="mdp-2" name="mdp-2" type="password" minlength="8" required
+                           aria-describedby="mdp-aide-2">
+                    <small id="mdp-aide-2">8 caractères minimum.</small>
+                </div>
+                <div class="champ">
+                    <label for="mail">Adresse mail</label>
+                    <input id="mail" name="mail" type="email" required>
+                </div>
+                <button type="submit">S'inscrire</button>
+            </form>
+        </div>
+    </section>
+    <script src="js/main.js"></script>
+</body>
+</html>

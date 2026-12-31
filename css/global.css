@@ -1,0 +1,65 @@
+@import url("colors.css");
+@import url("popup.css");
+
+@import url('https://fonts.googleapis.com/css2?family=Gayathri:wght@100;400;700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color:var(--blue-contrast);
+    font-family: "Consolas";
+}
+body {
+    min-height: 100vh;
+    background: linear-gradient( var(--blue-1), var(--blue-3));
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: contain;
+}
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    height: 125px;
+    padding: 0px 25px;
+}
+p, h1, h2{
+    font-family: "Space Grotesk";
+}
+section {
+    padding:75px;
+}
+nav a {
+    margin: 0px 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+header .login-buttons a{
+    text-decoration: none;
+    background: var(--blue-7);
+    border: solid 1px var(--blue-10);
+    border-radius: 5px;
+    padding:6.25px 12.75px;
+    font-size: 18px;
+    font-family: "Consolas";
+
+}
+header button:first-child{
+    background: none;
+}
+#logo{
+    height: 100%;
+}
+.title{
+    font-size: 40px;
+    font-weight: 500;
+    padding-bottom: 15px;
+    border-bottom: solid 1px var(--blue-10);
+    margin-bottom: 25px;
+}
+.paragraph{
+    font-size: 25px;
+    width: 50%;
+    text-align: justify;
+}
