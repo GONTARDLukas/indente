@@ -19,18 +19,39 @@
 
     <script src="js/main.js"></script>
     <script>
-        (async () => {
-            const { data, error } = await db.from("puzzles").select("id, titre").order("id");
-            if (error) return console.error(error);
-            for (const p of data) {
-                const li = document.createElement("li");
-                const a = document.createElement("a");
-                a.href = `puzzle.html?id=${p.id}`;
-                a.textContent = p.titre;
-                li.append(a);
-                document.getElementById("liste").append(li);
-            }
-        })();
+(async () => {
+  const liste = document.getElementById("liste");
+
+  const [puzzles, reussites, rangs] = await Promise.all([
+    db.from("puzzles").select("id, titre, points").order("id"),
+    db.from("progres").select("puzzle"),
+    db.rpc("classement")
+  ]);
+  const erreur = puzzles.error || reussites.error || rangs.error;
+  if (erreur) return console.error(erreur);
+
+  const faits = new Set(reussites.data.map(r => r.puzzle));
+  for (const p of puzzles.data) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `puzzle.html?id=${p.id}`;
+    a.textContent = `${p.titre} · ${p.points} pts ${faits.has(p.id) ? "✅" : ""}`;
+    li.append(a);
+    liste.append(li);
+  }
+
+  // Tableau du classement, ajouté sous les cartes
+  const table = document.createElement("table");
+  table.id = "classement";
+  table.createCaption().textContent = "Classement";
+  const ajouter = valeurs => {
+    const ligne = table.insertRow();
+    valeurs.forEach(v => ligne.insertCell().textContent = v);
+  };
+  ajouter(["Rang", "Pseudo", "Points"]);
+  rangs.data.forEach((r, i) => ajouter([i + 1, r.pseudo, r.points]));
+  liste.after(table);
+})();
     </script>
 
 </body>

@@ -23,7 +23,26 @@
         <p>Editeur</p>
         <img src="src/python.webp">
       </div>
+      <p>Taille de code : <span id="taille"></span></p>
       <textarea id="code" rows="12" cols="60" spellcheck="false" aria-label="Code Python"></textarea>
+      <div class="tools">
+        <div class="run">
+          <button id="tester" type="button" disabled>
+            <svg fill="var(--blue-contrast)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" transform="rotate(90)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M21,21H3L12,3Z"></path></g></svg>
+            <p>Lancer les tests</p>
+    
+          </button>
+          <button id="validate" type="button">
+            Valider
+          </button>
+        </div>
+  
+        <div id="tests">
+            <p>Batterie de tests</p>
+        </div>
+      </div>
+
+
     </div>
     <div class="console">
       <div id="div-title" class="title">
@@ -31,15 +50,10 @@
       </div>
 
 
-      <textarea id="sortie">
+      <textarea id="sortie" readonly>
 
       </textarea>
       <pre  aria-live="polite"></pre>
-      <button id="tester" type="button" disabled>
-        <svg fill="var(--blue-contrast)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" transform="rotate(90)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M21,21H3L12,3Z"></path></g></svg>
-        <p>Tester</p>
-
-      </button>
 
     </div>
   </section>

@@ -83,3 +83,6 @@ header button:first-child{
     border-radius: 5px;
     margin: 50px;
 }
+
+#tests button.reussi { background: #1f7a4d; border-color: #4fd694; }
+#tests button.rate   { background: #8f2d38; border-color: #ff7a83; }
