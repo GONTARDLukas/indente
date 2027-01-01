@@ -1,19 +1,28 @@
 // En dehors de la fonction : Python n'est chargé qu'une fois
 let worker;
 const boutonsTest = new Map(); // test → son bouton
-
+const PLAY = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+const STOP = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg>';
+function changerIcone(tests, icone) {
+  tests.forEach(t => {
+    const svg = boutonsTest.get(t)?.querySelector("svg");
+    if (svg) svg.outerHTML = icone;
+  });
+}
 // Lance les tests donnés et renvoie true s'ils réussissent tous
 function test(fonction, tests, editeur) {
   const sortie = document.getElementById("sortie");
   const boutons = document.querySelectorAll("#tests button, #tester, #soumettre");
   worker ||= new Worker("js/worker.js");
   boutons.forEach(b => b.disabled = true);
+  changerIcone(tests, STOP);
   sortie.textContent = "Exécution… (le premier chargement de Python est plus long)";
 
   return new Promise(resolve => {
     let chrono;
     const terminer = (texte, reussi) => {
       clearTimeout(chrono);
+      changerIcone(tests, PLAY);
       sortie.textContent = texte;
       boutons.forEach(b => b.disabled = false);
       resolve(reussi);
@@ -73,7 +82,7 @@ function test(fonction, tests, editeur) {
     const button = document.createElement("button");
     button.type = "button";
     button.classList.add("test");
-    button.textContent = "Test " + (i + 1);
+    button.innerHTML = `${PLAY} Test ` + (i + 1);
     // [unTest] : une liste qui ne contient que ce test
     button.onclick = () => test(data.fonction, [unTest], editeur);
     boutonsTest.set(unTest, button);

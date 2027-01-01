@@ -1,0 +1,54 @@
+#challenges .title:not(:first-child) {
+    margin-top:40px;
+}
+.challenge {
+    display: grid;
+    list-style: none;
+    grid-template-columns: repeat(4, 1fr); /* 3 colonnes égales */
+    grid-auto-rows: minmax(100px, auto);   /* hauteur souple des lignes */
+    gap:50px;
+    justify-content: center;
+}
+.challenge li {
+    border: 1px solid var(--blue-8);
+    border-radius:5px; 
+    padding:25px;
+}
+.challenge a {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.challenge li a {
+    text-decoration: none;
+    font-family: "Roboto";
+}
+.challenge .nom {
+    font-size: 20px;
+    padding-bottom:10px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.challenge .niveau {
+    align-self: center;
+    margin-top: 15px;
+}
+
+.fait{
+    position: absolute;
+    right: 0;
+}
+.card-fait {
+    background-color: var(--blue-8);
+}
+.facile {
+    border-color: yellowgreen !important;
+}
+.moyen {
+    border-color: orange !important;
+
+}
+.difficile{
+    border-color: red !important;
+
+}

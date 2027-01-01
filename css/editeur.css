@@ -68,19 +68,37 @@
 
 .tools{
     display: flex;
-    align-items: row;
+    flex-direction: column;
     margin-top:10px;
+    align-items: center;
+    gap: 20px;
 }
-.tools #tests {
+#batterie {
     display: flex;
-    margin-left:20px;
     border: solid 1px var(--blue-10);
     padding:12.5px;
     border-radius: 5px;
     flex-direction: column;
     align-items: center;
 }
-.tools #tests button {
+.tools .run {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.tools button {
+    height: 100%;
+    width:150px;
+}
+#tests {
+    display: flex;
+    flex-direction: row;
+    gap:15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+ #tests button {
     margin-top: 10px;
     display: flex;
     padding:7.5px 12.5px;
@@ -94,8 +112,8 @@
     font-weight: bold;
 }
 
-.tools #validate {
-    margin-top: 10px;
+#soumettre {
+    width: 100%;
     display: flex;
     padding:7.5px 12.5px;
     border: solid 1px var(--blue-10);
@@ -106,4 +124,13 @@
     border-radius: 5px;
     font-size: 15px;
     font-weight: bold;
+}
+
+.test {
+    text-wrap: nowrap;
+}
+
+.test svg {
+    width: 16px;
+    margin-right: 5px;
 }

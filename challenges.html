@@ -8,8 +8,16 @@
 </head>
 <body data-page="protegee">
     
-    <section>
-        <ul id="liste"></ul>
+    <section id="challenges">
+        <p class="title">Challenges faciles</p>
+        <ul class="challenge" id="challenges-faciles"></ul>
+
+        <p class="title">Challenges moyens</p>
+        <ul class="challenge" id="challenges-moyens"></ul>
+
+        <p class="title">Challenges difficiles</p>
+        <ul class="challenge" id="challenges-difficiles"></ul>
+
     </section>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/header.js"></script>
@@ -19,39 +27,75 @@
 
     <script src="js/main.js"></script>
     <script>
-(async () => {
-  const liste = document.getElementById("liste");
+        (async () => {
+            const listefacile = document.getElementById("challenges-faciles");
+            const listemoyen = document.getElementById("challenges-moyens");
+            const listedifficile = document.getElementById("challenges-difficiles");
 
-  const [puzzles, reussites, rangs] = await Promise.all([
-    db.from("puzzles").select("id, titre, points").order("id"),
-    db.from("progres").select("puzzle"),
-    db.rpc("classement")
-  ]);
-  const erreur = puzzles.error || reussites.error || rangs.error;
-  if (erreur) return console.error(erreur);
+            const NIVEAUX = { 10: "★☆☆ Facile", 20: "★★☆ Moyen", 30: "★★★ Difficile" };
+            const classNames = {10:"facile", 20:"moyen", 30:"difficile"}
 
-  const faits = new Set(reussites.data.map(r => r.puzzle));
-  for (const p of puzzles.data) {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.href = `puzzle.html?id=${p.id}`;
-    a.textContent = `${p.titre} · ${p.points} pts ${faits.has(p.id) ? "✅" : ""}`;
-    li.append(a);
-    liste.append(li);
-  }
+            const [puzzles, reussites, rangs] = await Promise.all([
+                db.from("puzzles").select("id, titre, resume, points").order("id"),
+                db.from("progres").select("puzzle"),
+                db.rpc("classement")
+            ]);
+            if (puzzles.error) return console.error(puzzles.error);
 
-  // Tableau du classement, ajouté sous les cartes
-  const table = document.createElement("table");
-  table.id = "classement";
-  table.createCaption().textContent = "Classement";
-  const ajouter = valeurs => {
-    const ligne = table.insertRow();
-    valeurs.forEach(v => ligne.insertCell().textContent = v);
-  };
-  ajouter(["Rang", "Pseudo", "Points"]);
-  rangs.data.forEach((r, i) => ajouter([i + 1, r.pseudo, r.points]));
-  liste.after(table);
-})();
+            const faits = new Set((reussites.data || []).map(r => r.puzzle));
+            for (const p of puzzles.data) {
+                const li = document.createElement("li");
+                li.className=classNames[p.points]
+                const a = document.createElement("a");
+                a.href = `puzzle.html?id=${p.id}`;
+                const check = document.createElement("span");
+                check.outerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>`
+
+                const ajouter = (classe, texte) => {
+                const span = document.createElement("span");
+                span.className = classe;
+                span.innerHTML = texte;
+                a.append(span);
+                };
+                if (faits.has(p.id)) {
+                    ajouter("fait", `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>`);
+                    li.classList.add( "card-fait" ) 
+                }
+
+                ajouter("nom", p.titre);
+                ajouter("resume", p.resume || "");
+                ajouter("niveau", `${NIVEAUX[p.points] || ""} - ${p.points} pts`);
+
+                li.append(a);
+                if(p.points<=10){
+                    listefacile.append(li);
+
+                } else if(p.points>=30){
+                    listedifficile.append(li);
+
+                } else {
+                    listemoyen.append(li);
+
+                }
+            }
+
+            // Classement, sous les cartes
+            if (rangs.error) return console.error(rangs.error);
+            const table = document.createElement("table");
+            table.id = "classement";
+            table.createCaption().textContent = "Classement";
+            const ligne = valeurs => {
+                const tr = table.insertRow();
+                valeurs.forEach(v => tr.insertCell().textContent = v);
+            };
+            ligne(["Rang", "Pseudo", "Points"]);
+            rangs.data.forEach((r, i) => ligne([i + 1, r.pseudo, r.points]));
+            liste.after(table);
+            })();
     </script>
 
 </body>

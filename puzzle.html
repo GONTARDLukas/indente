@@ -29,17 +29,16 @@
         <div class="run">
           <button id="tester" type="button" disabled>
             <svg fill="var(--blue-contrast)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" transform="rotate(90)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M21,21H3L12,3Z"></path></g></svg>
-            <p>Lancer les tests</p>
+            <p>Tout tester</p>
     
           </button>
-          <button id="validate" type="button">
-            Valider
-          </button>
+
         </div>
-  
-        <div id="tests">
+        <div id="batterie">
             <p>Batterie de tests</p>
+            <div id="tests"></div>
         </div>
+
       </div>
 
 
@@ -54,7 +53,12 @@
 
       </textarea>
       <pre  aria-live="polite"></pre>
-
+      <button id="soumettre" type="button">
+        <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <p>Valider</p>
+      </button>
     </div>
   </section>
 
