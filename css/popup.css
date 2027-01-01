@@ -4,7 +4,7 @@
     border: solid 1px var(--blue-12);
     border-radius:5px;
     width: min(100% - 2rem, 500px);   /* presque tout l'écran sur mobile, 500px max */
-    margin: 2rem auto;                /* centre la popup */
+    margin: 0 auto;                /* centre la popup */
     padding: clamp(1.25rem, 6vw, 4rem);
     align-items: center;
     justify-content: center;
@@ -64,6 +64,8 @@ button[type="submit"]{
     background: var(--blue-7);
     border: 1px solid var(--blue-11);
     border-radius: 5px;
+    margin-top: 10px;
+    font-size: 20px;
 }
 #tab-inscription:checked ~ .connexion { display: none; }
 #tab-inscription:checked ~ .inscription { display: flex; }

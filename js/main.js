@@ -1,3 +1,5 @@
+
+
 const ongletInscription = document.getElementById('tab-inscription');
 
 if (ongletInscription && location.hash === '#form-inscription') {

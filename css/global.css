@@ -1,6 +1,7 @@
 @import url("colors.css");
 @import url("popup.css");
-
+@import url("editeur.css");
+@import url("responsive.css");
 @import url('https://fonts.googleapis.com/css2?family=Gayathri:wght@100;400;700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
 *{
     padding: 0;
@@ -24,6 +25,7 @@ header{
     height: 125px;
     padding: 0px 25px;
 }
+[hidden] { display: none !important; }
 p, h1, h2{
     font-family: "Space Grotesk";
 }
@@ -33,7 +35,8 @@ section {
 nav a {
     margin: 0px 15px;
     font-size: 22px;
-    font-weight: bold;
+    text-decoration: none;
+
 }
 header .login-buttons a{
     text-decoration: none;
@@ -62,4 +65,21 @@ header button:first-child{
     font-size: 25px;
     width: 50%;
     text-align: justify;
+}
+
+#deconnexion {
+    padding: 7.5px 12.5px;
+    border: solid 1px var(--blue-12);
+    color: var(--blue-contrast);
+    background-color: var(--blue-10);
+    border-radius: 5px;
+    font-size: 17px;
+}
+
+.retour {
+    padding:7.5px 15px;
+    border: solid 1px var(--blue-10);
+    text-decoration: none;
+    border-radius: 5px;
+    margin: 50px;
 }

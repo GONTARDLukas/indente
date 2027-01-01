@@ -1,0 +1,10 @@
+/* Écran moyen : la console passe sous les deux autres colonnes */
+@media (max-width: 1100px) {
+    .puzzles { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+    .puzzles .console { grid-column: 1 / -1; }
+  }
+  
+  /* Téléphone : tout en une colonne */
+  @media (max-width: 700px) {
+    .puzzles { grid-template-columns: minmax(0, 1fr); }
+  }

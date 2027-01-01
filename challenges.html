@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indente</title>
+    <link rel="stylesheet" href="css/global.css">
+</head>
+<body data-page="protegee">
+    
+    <section>
+        <ul id="liste"></ul>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/header.js"></script>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/session.js"></script>
+
+    <script src="js/main.js"></script>
+    <script>
+        (async () => {
+            const { data, error } = await db.from("puzzles").select("id, titre").order("id");
+            if (error) return console.error(error);
+            for (const p of data) {
+                const li = document.createElement("li");
+                const a = document.createElement("a");
+                a.href = `puzzle.html?id=${p.id}`;
+                a.textContent = p.titre;
+                li.append(a);
+                document.getElementById("liste").append(li);
+            }
+        })();
+    </script>
+
+</body>
+</html>

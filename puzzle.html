@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle - Indente</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css">
+  <link rel="stylesheet" href="css/global.css">
+</head>
+<body data-page="protegee">
+  <a class="retour" href="challenges.html">← Tous les puzzles</a>
+  <section class="puzzles">
+    <div class="consignes">
+      <div id="div-title" class="title">
+        <p>Les consignes</p>
+      </div>
+      <h1 id="titre">Chargement…</h1>
+      <p id="description"></p>
+    </div>
+    <div class="editor">
+      <div id="div-title" class="title">
+        <p>Editeur</p>
+        <img src="src/python.webp">
+      </div>
+      <textarea id="code" rows="12" cols="60" spellcheck="false" aria-label="Code Python"></textarea>
+    </div>
+    <div class="console">
+      <div id="div-title" class="title">
+        <p>La console</p>
+      </div>
+
+
+      <textarea id="sortie">
+
+      </textarea>
+      <pre  aria-live="polite"></pre>
+      <button id="tester" type="button" disabled>
+        <svg fill="var(--blue-contrast)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" transform="rotate(90)"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools --><path d="M21,21H3L12,3Z"></path></g></svg>
+        <p>Tester</p>
+
+      </button>
+
+    </div>
+  </section>
+
+
+  <script src="js/header.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/session.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+  <script src="js/puzzle.js"></script>
+</body>
+</html>
+ 

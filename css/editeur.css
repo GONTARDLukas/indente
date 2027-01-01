@@ -1,0 +1,67 @@
+
+.puzzles{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 3rem);
+    padding: 1rem clamp(1rem, 4vw, 75px);
+}
+
+.puzzles .console{
+    flex-grow: 1;
+
+}
+
+.puzzles .consignes{
+    flex-grow: 1;
+
+}
+
+.puzzles .editor{
+    flex-grow: 2;
+}
+
+#div-title{
+    display: flex;
+    flex-direction: row;
+    height: 60px;
+    text-align: center;
+}
+#div-title p, #div-title img{
+    display: flex;
+    margin-right: 20px;
+    text-align: center;
+    align-items: center;
+}
+#div-title img{
+    height: auto;
+}
+
+#tester {
+    display: flex;
+    padding:7.5px 12.5px;
+    border: solid 1px var(--blue-10);
+    background: var(--blue-6);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+}
+#tester svg {
+    margin-right: 10px;
+    width: 24px;
+    height: 24px;
+}
+
+#sortie {
+    color:var(--blue-contrast);
+    background:var(--blue-1);
+    border: solid 1px var(--blue-11);
+    margin-bottom: 10px;
+    border-radius: 5px;
+    padding:10px;
+    resize: none;
+    width: 100%;
+    height: 100%;
+}
