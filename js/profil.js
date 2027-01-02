@@ -31,6 +31,7 @@
     $("form-email").onsubmit = async e => {
       e.preventDefault();
       const email = $("email").value.trim();
+      console.log(email)
       const { data, error } = await db.auth.updateUser({ email });
       if (error) return dire("Échec : " + error.message);
       dire(data.user.new_email

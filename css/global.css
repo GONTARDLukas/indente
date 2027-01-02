@@ -37,6 +37,9 @@ header{
 p, h1, h2{
     font-family: "Space Grotesk";
 }
+a,p,h1,h2,button,li,ul, tr, td, caption, span {
+    caret-color: transparent;
+}
 section {
     padding:75px;
 }
@@ -129,4 +132,16 @@ dialog#resultat::backdrop { background: #000a; }
     display: flex;
     align-items: center;
     justify-content: center;
+}
+button {
+    cursor:pointer;
+}
+#tryit{
+    padding:10px 15px;
+    background: var(--blue-7);
+    border: 1px solid var(--blue-11);
+    border-radius: 5px;
+    margin-top: 25px;
+    font-size: 20px;
+    
 }

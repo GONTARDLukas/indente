@@ -27,7 +27,9 @@
 
 #resultat tr.moi td { background: var(--blue-6); font-weight: bold; }
 #resultat caption {
+    width: fit-content;
     caption-side: bottom;
+    margin: auto;
     padding-top: 8px;
     font-size: .9rem;
     color: var(--blue-11);
