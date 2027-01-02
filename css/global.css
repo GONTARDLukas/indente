@@ -1,5 +1,7 @@
 @import url("colors.css");
 @import url("popup.css");
+@import url("popup-puzzle.css");
+
 @import url("editeur.css");
 @import url("responsive.css");
 @import url("challenges.css");
@@ -85,6 +87,14 @@ header button:first-child{
     border-radius: 5px;
     margin: 50px;
 }
-
+dialog#resultat {
+    background: #111727;
+    color: #d4e1ff;
+    border: 1px solid #485fa7;
+    border-radius: 12px;
+    text-align: center;
+    margin:auto; 
+  }
+dialog#resultat::backdrop { background: #000a; }
 #tests button.reussi { background: #1f7a4d; border-color: #4fd694; }
 #tests button.rate   { background: #8f2d38; border-color: #ff7a83; }

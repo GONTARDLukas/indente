@@ -1,0 +1,49 @@
+#resultat[open] {           /* [open] : sinon la popup reste visible une fois fermée */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.close-popup { 
+    font-size: 20px;
+    padding: 10px 50px;
+    border: solid 1px var(--blue-11);
+    background-color: var(--blue-5);
+    border-radius: 5px;
+    margin: 10px;
+}
+
+.tableaux-classement, .tableaux { width: 100%; }
+.onglets { display: flex; justify-content: center; gap: 8px; margin-bottom: 1rem; }
+.onglets button {
+    font: inherit;
+    color: var(--blue-12);
+    background: transparent;
+    border: 1px solid var(--blue-8);
+    border-radius: 5px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+.onglets button[aria-pressed="true"] { background: var(--blue-7); }
+#resultat table { margin: 0 auto; border-collapse: collapse; }
+#resultat td { padding: 6px 14px; border-bottom: 1px solid var(--blue-6); }
+[hidden] { display: none !important; }
+
+
+#resultat tr.moi td { background: var(--blue-6); font-weight: bold; }
+#resultat caption {
+    caption-side: bottom;
+    padding-top: 8px;
+    font-size: .9rem;
+    color: var(--blue-11);
+}
+
+.bloc-classement { max-height: 40vh; overflow-y: auto; text-align: center; }
+.voir-tout {
+    font: inherit;
+    margin-top: 8px;
+    color: var(--blue-11);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    cursor: pointer;
+}

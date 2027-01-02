@@ -35,10 +35,9 @@
             const NIVEAUX = { 10: "★☆☆ Facile", 20: "★★☆ Moyen", 30: "★★★ Difficile" };
             const classNames = {10:"facile", 20:"moyen", 30:"difficile"}
 
-            const [puzzles, reussites, rangs] = await Promise.all([
+            const [puzzles, reussites] = await Promise.all([
                 db.from("puzzles").select("id, titre, resume, points").order("id"),
-                db.from("progres").select("puzzle"),
-                db.rpc("classement")
+                db.from("progres").select("puzzle")
             ]);
             if (puzzles.error) return console.error(puzzles.error);
 
@@ -83,18 +82,6 @@
                 }
             }
 
-            // Classement, sous les cartes
-            if (rangs.error) return console.error(rangs.error);
-            const table = document.createElement("table");
-            table.id = "classement";
-            table.createCaption().textContent = "Classement";
-            const ligne = valeurs => {
-                const tr = table.insertRow();
-                valeurs.forEach(v => tr.insertCell().textContent = v);
-            };
-            ligne(["Rang", "Pseudo", "Points"]);
-            rangs.data.forEach((r, i) => ligne([i + 1, r.pseudo, r.points]));
-            liste.after(table);
             })();
     </script>
 
