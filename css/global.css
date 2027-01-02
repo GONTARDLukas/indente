@@ -3,8 +3,12 @@
 @import url("popup-puzzle.css");
 
 @import url("editeur.css");
-@import url("responsive.css");
+@import url("classement.css");
+@import url("profil.css");
+
 @import url("challenges.css");
+@import url("responsive.css");
+
 
 @import url('https://fonts.googleapis.com/css2?family=Gayathri:wght@100;400;700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap');
 *{
@@ -72,6 +76,7 @@ header button:first-child{
 }
 
 #deconnexion {
+    cursor:pointer; 
     padding: 7.5px 12.5px;
     border: solid 1px var(--blue-12);
     color: var(--blue-contrast);
@@ -98,3 +103,30 @@ dialog#resultat {
 dialog#resultat::backdrop { background: #000a; }
 #tests button.reussi { background: #1f7a4d; border-color: #4fd694; }
 #tests button.rate   { background: #8f2d38; border-color: #ff7a83; }
+
+#description { white-space: pre-line; }
+.puzzles .title { font-size: 1.8rem; }
+
+#profil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 40px;
+    font-size: 22px;
+    text-decoration: none;
+
+}
+#profil-pseudo {
+    margin-left: 10px;
+}
+#profil svg {
+    height:100%;
+    width: 35px;
+
+}
+
+#profil-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

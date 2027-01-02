@@ -5,6 +5,44 @@
   }
   
   /* Téléphone : tout en une colonne */
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     .puzzles { grid-template-columns: minmax(0, 1fr); }
+
+    dialog#resultat[open] { grid-template-columns: minmax(0, 1fr); }
+    #resultat canvas, #resultat > div { grid-column: 1; justify-self: center; }
+  
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      margin: 0;
+    }
+    header #logo { height: 36px; width: auto; }
+    header nav {
+      order: 3;              /* le menu passe en dernier, donc à la ligne */
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      margin: 0;
+    }
+    header nav a { font-size: 1rem; margin: 0; padding: 6px 0; }
+    header .login-buttons { display: flex; gap: 8px; margin: 0; }
+    header .login-buttons a,
+    header #deconnexion { font-size: .85rem; padding: 6px 10px; margin: 0; }
   }
+  @media (max-width: 950px) {
+    header { height: auto; min-height: 0; row-gap: 4px; }
+    header #logo {
+      width: 160px;
+      height: 48px;
+      object-fit: cover;   /* rogne la marge transparente du SVG */
+    }
+    header nav { order: 3; width: 100%; height: auto; margin: 0; padding: 0; justify-content: center; }
+  }
+  

@@ -9,7 +9,7 @@ async function afficherResultat(puzzle, reussis, total, message) {
     const pourcent = total ? (100 * reussis / total) : 0;
     popup.innerHTML = `
       <canvas width="640" height="520" style="width:320px;max-width:100%" role="img"
-              aria-label="${message} ${reussis} tests réussis sur ${total}"></canvas>
+              aria-label="${message} ${reussis} tests cachés réussis sur ${total}"></canvas>
       <div class="tableaux-classement"></div>
       <form method="dialog"><button class="close-popup">Fermer</button></form>`;
     popup.showModal();
@@ -32,11 +32,25 @@ async function afficherResultat(puzzle, reussis, total, message) {
       ctx.stroke();
     }
 
-    ecrire(message, 45, 44);
-    arc(1, "#24367b");
-    if (reussis) arc(pourcent / 100, "#4fd694");
-    ecrire(Math.round(pourcent) + " %", 260, 68);
-    ecrire(`${reussis} / ${total} tests réussis`, 475, 32, "#97b3ff");
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let depart;
+
+    function animer(temps) {
+      depart ??= temps;
+      const t = calme ? 1 : Math.min((temps - depart) / 900, 1);
+      const p = pourcent * (1 - (1 - t) ** 3); // ralentit à la fin
+
+      ctx.clearRect(0, 0, 640, 520);
+      ecrire(message, 45, 44);
+      arc(1, "#24367b");
+      if (p > 0) arc(p / 100, "#4fd694");
+      ecrire(Math.round(p) + " %", 260, 68);
+      ecrire(`${reussis} / ${total} tests cachés réussis`, 475, 32, "#97b3ff");
+
+      if (t < 1) requestAnimationFrame(animer);
+    }
+    requestAnimationFrame(animer);
+    ecrire(`${reussis} / ${total} tests cachés réussis`, 475, 32, "#97b3ff");
       const [taille, points] = await Promise.all([
         db.rpc("classement_taille", { p_puzzle: puzzle }),
         db.rpc("classement")

@@ -1,0 +1,55 @@
+.profil {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  .profil h1 {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    font-size: 2.2rem;
+  }
+  .profil form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    background: var(--blue-2);
+    border: 1px solid var(--blue-5);
+    border-radius: 12px;
+  }
+  .profil label { color: var(--blue-11); font-size: .9rem; }
+  .profil input {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    color: var(--blue-12);
+    background: var(--blue-1);
+    border: 1px solid var(--blue-7);
+    border-radius: 8px;
+  }
+  .profil input:focus {
+    outline: 2px solid var(--blue-11);
+    outline-offset: 1px;
+  }
+  .profil input:user-invalid { border-color: #ff7a83; }
+  .profil button {
+    margin-top: 8px;
+    padding: 10px;
+    font: inherit;
+    font-weight: bold;
+    color: var(--blue-contrast);
+    background: var(--blue-7);
+    border: 1px solid var(--blue-10);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .profil button:hover { background: var(--blue-8); }
+  #message {
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--blue-4);
+  }
+  #message:empty { display: none; }

@@ -1,0 +1,38 @@
+#classements {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  #classements h1 { font-size: 3rem; margin: 0 0 1.5rem; }
+  #classements .onglets { display: flex; justify-content: center; gap: 12px; margin-bottom: 1.5rem; }
+  #classements button, #classements select {
+    font: inherit;
+    font-size: 1.1rem;
+    color: var(--blue-12);
+    background: var(--blue-2);
+    border: 1px solid var(--blue-8);
+    border-radius: 8px;
+    padding: 10px 24px;
+    cursor: pointer;
+  }
+  #classements button[aria-pressed="true"] { background: var(--blue-7); }
+  .grand-classement {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+    font-size: 1.3rem;
+  }
+
+  #classements .vers-moi {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--blue-7);
+    box-shadow: 0 4px 14px #0008;
+  }
+  [hidden] { display: none !important; }
+  .grand-classement td { padding: 14px 16px; border-bottom: 1px solid var(--blue-6); }
+  .grand-classement .entete { color: var(--blue-11); font-size: 1rem; }
+  .grand-classement .moi td { background: var(--blue-6); font-weight: bold; }
+  .grand-classement caption { caption-side: bottom; padding-top: 12px; font-size: 1rem; }

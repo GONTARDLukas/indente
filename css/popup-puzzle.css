@@ -1,8 +1,4 @@
-#resultat[open] {           /* [open] : sinon la popup reste visible une fois fermée */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+
 .close-popup { 
     font-size: 20px;
     padding: 10px 50px;
@@ -47,3 +43,35 @@
     text-decoration: underline;
     cursor: pointer;
 }
+
+dialog#resultat[open] {
+    display: grid;
+    grid-template-columns: 320px minmax(320px, 1fr);
+    align-items: center;
+    gap: 1rem 2rem;
+    width: min(760px, 95vw);
+    max-height: 90vh;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 1.5rem;
+  }
+  #resultat canvas { grid-column: 1; }
+  #resultat > div { grid-column: 2; min-width: 0; }
+  #resultat form { grid-column: 1 / -1; justify-self: center; }
+  
+  @media (prefers-reduced-motion: no-preference) {
+    dialog#resultat[open] { animation: apparaitre .25s ease-out; }
+    #liste li { animation: apparaitre .35s ease-out backwards; }
+    #liste li:nth-child(4n+2) { animation-delay: .05s; }
+    #liste li:nth-child(4n+3) { animation-delay: .1s; }
+    #liste li:nth-child(4n)   { animation-delay: .15s; }
+    #liste li a { transition: transform .15s; }
+    #liste li a:hover { transform: translateY(-4px); }
+    #tests button.reussi { animation: rebond .3s ease-out; }
+  }
+  @keyframes apparaitre {
+    from { opacity: 0; transform: translateY(12px) scale(.97); }
+  }
+  @keyframes rebond {
+    50% { transform: scale(1.1); }
+  }
